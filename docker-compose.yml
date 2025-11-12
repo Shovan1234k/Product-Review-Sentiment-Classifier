@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  sentiment-classifier:
+    build: .
+    container_name: product-review-sentiment-classifier
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./static:/app/static
+    environment:
+      - FLASK_ENV=production
+    restart: unless-stopped
+
